@@ -15,7 +15,7 @@ format:
     embed-resources: true
 ---
 
-::: {.callout-note}
+::: callout-note
 ## What is this exercise?
 
 Exercises 2 through 7 each gave you a method and a dataset I chose. This one gives you **no new method and no dataset**. You bring your own project data, and you try this semester's methods on it.
@@ -35,16 +35,16 @@ Pick the part(s) that fit your question, not the ones that look easiest. Whateve
 As before, you're graded on your documented effort, not on mastery. Finish at home before Thanksgiving Break, and commit your own work.
 :::
 
-::: {.callout-tip}
+::: callout-tip
 ## Today in class: work in pairs
 
 Pair up with someone whose project is **different** from yours. You each run your own file on your own laptop, side by side.
 
-1. **Part 1 (5 minutes).** Tell your partner your answers to Q1: your question, your source, and what one row of your data is. Your partner should be able to say them back to you.
-2. **Parts 2–3 (20 minutes).** Load and explore your data. When a number or a chart surprises you, show your partner, and ask whether it surprises them too.
-3. **Part 4 (10 minutes).** Make your argument chart.
-4. **Swap (10 minutes).** Trade laptops. Your partner answers Q7 in **your** file, and you answer it in theirs. Trade back and answer Q8.
-5. **Share (5 minutes).** A few pairs show one chart to the class: its claim, and the hardest question the partner asked.
+1.  **Part 1 (5 minutes).** Tell your partner your answers to Q1: your question, your source, and what one row of your data is. Your partner should be able to say them back to you.
+2.  **Parts 2–3 (20 minutes).** Load and explore your data. When a number or a chart surprises you, show your partner, and ask whether it surprises them too.
+3.  **Part 4 (10 minutes).** Make your argument chart.
+4.  **Swap (10 minutes).** Trade laptops. Your partner answers Q7 in **your** file, and you answer it in theirs. Trade back and answer Q8.
+5.  **Share (5 minutes).** A few pairs show one chart to the class: its claim, and the hardest question the partner asked.
 
 Parts 5, A–D, and 6 are for home.
 :::
@@ -68,24 +68,24 @@ dir.create("output/exercise8", recursive = TRUE, showWarnings = FALSE)
 
 **Q1.** Answer each in one or two sentences:
 
-1. What is your research question, as it stands today?
+1.  What is your research question, as it stands today?
 
->
+> 
 
-2. What is your main source, and where did your data come from?
+2.  What is your main source, and where did your data come from?
 
->
+> 
 
-3. What is **one row** of your data: a person, a document, a page, an article, an event, a place?
+3.  What is **one row** of your data: a person, a document, a page, an article, an event, a place?
 
->
+> 
 
 ### Where your data is
 
 Your data goes in **your own folder inside this repository's `data/` folder**, named with your last name in lower case: `data/anglin/`, `data/cole/`, and so on. If you have a workspace, I gave you the file(s) for today: put them straight in your folder. If you don't, make your folder and put your data in it. It can be a table (a `.csv` or Excel `.xlsx` file, one row per record) or a folder of text files (one `.txt` file per document: a newspaper page, a letter, a catalog section).
 
 | Workspace | Your file (in your `data/` folder) | One row is | Settings to try |
-|---|---|---|---|
+|----|----|----|----|
 | Anglin | `sc-ads.csv` | an ad | category `passing_group` or `newspaper`; date `publication_date`; text `transcription`, grouped by `decade` |
 | Cole | `proceedings-pages.csv` | a page of the *Proceedings* | category `month`; date `date`; number `share_digits`; text `clean_text`, grouped by `month` |
 | Huneryager | `courses.csv` | a course in one catalog | category `department`; date `catalog_year`; text `description`, grouped by `catalog_year` |
@@ -97,7 +97,7 @@ Your data goes in **your own folder inside this repository's `data/` folder**, n
 
 If you've only coded a few records so far (Tan), that's fine for today: the point is to check that everything runs, and to see what your data will be able to show. Tanglertpaibul: your file has no column of categories yet. Open it in Excel, add a `museum` column, and use the coordinates to fill it in for your 25 photos. That gives you a category for Parts 3 and 4.
 
-::: {.callout-warning}
+::: callout-warning
 ## Your data stays off GitHub
 
 Your repositories are public, and project data often can't be shared: Freedom on the Move, IPUMS, copyrighted text, records about living people. This repository's `.gitignore` file tells Git to ignore every folder inside `data/`, so nothing in your folder can be committed. That only works if your data is **in a folder**: don't put files directly in `data/`. Your charts and counts in `output/exercise8/` **will** be committed, so check them before you push.
@@ -109,13 +109,13 @@ These are the only lines you need to change for Parts 1–3. `my_folder` is your
 
 ```{r}
 # Chunk 2
-my_folder <- "data/REPLACE-ME"        # your folder: "data/" and your last name, e.g. "data/anglin"
-my_file   <- "REPLACE-ME.csv"         # your file in that folder, e.g. "sc-ads.csv": a .csv or .xlsx file, a folder of .txt files, or an IPUMS .xml codebook
+my_folder <- "data/rojas"        # your folder: "data/" and your last name, e.g. "data/anglin"
+my_file   <- ""         # your file in that folder, e.g. "sc-ads.csv": a .csv or .xlsx file, a folder of .txt files, or an IPUMS .xml codebook
 my_data_path <- file.path(my_folder, my_file)
 
-category_column <- "REPLACE-ME"   # a column of categories (a type, a newspaper, a state, an occupation)
-date_column     <- "REPLACE-ME"   # a column with dates or years
-number_column   <- "REPLACE-ME"   # a column of numbers (an age, a price, a count)
+category_column <- ""   # a column of categories (a type, a newspaper, a state, an occupation)
+date_column     <- ""   # a column with dates or years
+number_column   <- ""   # a column of numbers (an age, a price, a count)
 
 # TRUE/FALSE switches the chunks below use to decide whether to run
 has_data     <- file.exists(my_data_path) || dir.exists(my_data_path)
@@ -162,7 +162,7 @@ my_data
 
 **Q2.** Did R read your data the way you expected? Look at the column names and the first few rows. If something looks wrong (a header in the wrong row, an extra empty column, strange characters), describe it.
 
->
+> 
 
 ------------------------------------------------------------------------
 
@@ -225,7 +225,7 @@ my_data %>% count(.data[[category_column]], sort = TRUE)
 
 **Q3.** Name one **landmark**: a number you know from outside your data (from your sources, your Close Reading, or a secondary source) that your data should match. Does it?
 
->
+> 
 
 ### Basic exploratory charts
 
@@ -294,7 +294,7 @@ If `summary()` shows many `NA's`, some values in that column aren't numbers ("ab
 
 **Q4.** Look at your charts. What surprised you? Which chart would you want to improve for your Data Visualization assignment, and how?
 
->
+> 
 
 ------------------------------------------------------------------------
 
@@ -304,7 +304,7 @@ Chambers's title is a claim, "The Gun Problem We Don't Mention," and every chart
 
 **Q5.** Write your claim as one sentence: something about your research question that your data might show. It doesn't have to be true yet. That's what the chart is for.
 
->
+> 
 
 Fill in the settings in Chunk 11:
 
@@ -322,7 +322,7 @@ Two settings are optional:
 Some settings to try, by workspace. They're a place to start, not the answer: your claim decides the chart.
 
 | Workspace | Settings to try |
-|---|---|
+|----|----|
 | Anglin | `passing_group` over time; or search `transcription` for your own words |
 | Cole | search `clean_text` for words from your word lists, over time |
 | Huneryager | search `description` for a region's names, over time (`catalog_year`) |
@@ -445,7 +445,7 @@ argument_chart
 
 **Q6.** Does the chart support your claim? If it doesn't, what does it show instead? Don't fix it yet: your partner gets to see it first.
 
->
+> 
 
 ### Swap with your partner
 
@@ -453,24 +453,24 @@ Trade laptops. Look at your partner's chart **before** you read their code or th
 
 **Q7 (written by your partner).** Your name:
 
-1. Read only the title. What did you expect the chart to show? Does it show that?
-2. Is it showing counts or percentages? Would the other one tell the same story? (Change `measure` in Chunk 11 and run Chunks 11 and 12 again to find out.)
-3. What isn't in the chart, or is barely there: records with no year (Chunk 12 prints how many), the categories lumped into "Other," years with only a few records, years with no records that a line draws straight across? Is any of that big enough to change the story?
-4. Look at the axes. Does an axis that doesn't start at zero, or a stretched time range, make a difference look bigger or smaller than it is?
-5. What's one question a skeptical reader would ask that this chart can't answer yet?
+1.  Read only the title. What did you expect the chart to show? Does it show that?
+2.  Is it showing counts or percentages? Would the other one tell the same story? (Change `measure` in Chunk 11 and run Chunks 11 and 12 again to find out.)
+3.  What isn't in the chart, or is barely there: records with no year (Chunk 12 prints how many), the categories lumped into "Other," years with only a few records, years with no records that a line draws straight across? Is any of that big enough to change the story?
+4.  Look at the axes. Does an axis that doesn't start at zero, or a stretched time range, make a difference look bigger or smaller than it is?
+5.  What's one question a skeptical reader would ask that this chart can't answer yet?
 
->
+> 
 
 **Q8.** Trade back. What will you change in your chart, your claim, or your data because of what your partner wrote?
 
->
+> 
 
 ------------------------------------------------------------------------
 
 ## Part 5: Choose your method(s)
 
 | Part | Method | What your data needs | From |
-|---|---|---|---|
+|----|----|----|----|
 | A | Distinctive words (tf-idf) | A text column, and a column that splits documents into groups (years, decades, newspapers) | E5 |
 | B | Topic modeling | A text column with **many** documents (at least 50 or so, after chunking) | E5 |
 | C | Named entity recognition | A text column in English, with names in it | E6 |
@@ -500,7 +500,7 @@ run_ner    <- has_text && do_ner
 
 **Q9.** Which part(s) did you choose, and why do they fit your question?
 
->
+> 
 
 ### Prepare your text (Parts A–C)
 
@@ -528,7 +528,7 @@ words %>% count(word, sort = TRUE)
 
 **Q10.** Look at the most frequent words. Which should go in `my_stopwords`? Add them and run Chunk 14 again.
 
->
+> 
 
 ------------------------------------------------------------------------
 
@@ -563,7 +563,7 @@ If you have many groups (say, 40 years), the chart gets crowded. Group them more
 
 **QA.** Which distinctive words are real differences in your sources, and which come from OCR errors, names, or one unusual document? Name one word you'd want to read in context.
 
->
+> 
 
 ------------------------------------------------------------------------
 
@@ -635,7 +635,7 @@ tidy(lda, matrix = "gamma") %>%
 
 **QB.** Label three topics from their words. Then read the top piece for one of them (find it in `pieces` by its `piece_id`). Does the label hold up? Try `k = 5` and `k = 20`: which number gives topics that make the most sense for *your* sources?
 
->
+> 
 
 ------------------------------------------------------------------------
 
@@ -700,7 +700,7 @@ entities %>%
 
 **QC.** Find two mistakes the model made (a place tagged as a person, a word that isn't a name). Is the model good enough for your sources, or would a list you make yourself (a gazetteer, as in E6 Part 4) work better?
 
->
+> 
 
 ------------------------------------------------------------------------
 
@@ -778,7 +778,7 @@ to_map %>% filter(is.na(lat)) %>% distinct(place)   # places the geocoder couldn
 
 **QD1.** Look at the places the geocoder couldn't find, and five it did find. Did it put any of them in the wrong place (a modern street with the same name, the center of a city or a country)? Which of your places no longer exist?
 
->
+> 
 
 ### Make the maps
 
@@ -836,7 +836,7 @@ unlink("output/exercise8/map_files", recursive = TRUE)
 
 **QD2.** What does your map show that a table of your records doesn't? What does it leave out (records with no place, places you couldn't locate, change over time)?
 
->
+> 
 
 ------------------------------------------------------------------------
 
@@ -844,11 +844,11 @@ unlink("output/exercise8/map_files", recursive = TRUE)
 
 **Q11.** Make a short decision log, like the one in E5: at least **four** decisions you made today (a setting, a stopword, a category, the number of topics, a geocoder). For each, one sentence on what it might hide or distort.
 
->
+> 
 
 **Q12.** Which chart or map from today, including your argument chart from Part 4, is closest to what you want for your **Data Visualization & Preliminary Analysis**? What would it take to finish it?
 
->
+> 
 
 ------------------------------------------------------------------------
 
@@ -856,13 +856,13 @@ unlink("output/exercise8/map_files", recursive = TRUE)
 
 Render this file. If you ran Part B or C, rendering runs the model again (Part C reads the saved file), so it may take a few minutes. Then, in GitHub Desktop, check the list of changed files **before** you commit. Nothing from your `data/` folder should be on it, and your charts and counts shouldn't show anything you can't share (the names of living people, long passages of copyrighted text). Commit this file, the `.html`, and the `output/exercise8/` folder with a message like "Exercise 8: final project lab," and **Push origin**.
 
-::: {.callout-tip}
+::: callout-tip
 ## Sources
 
 - Matt Chambers, "The Gun Problem We Don't Mention," Tableau Public, 2016.
 - Nathan Yau, "[Defense Against Dishonest Charts](https://flowingdata.com/projects/dishonest-charts/)," FlowingData, 2025.
-- Roger D. Peng, *[Exploratory Data Analysis with R](https://bookdown.org/rdpeng/exdata/)*, chapter 4, "Exploratory Data Analysis Checklist."
-- Julia Silge and David Robinson, *[Text Mining with R](https://www.tidytextmining.com/)*, chapter 3, "Analyzing word and document frequency: tf-idf," and chapter 6, "Topic Modeling."
+- Roger D. Peng, [*Exploratory Data Analysis with R*](https://bookdown.org/rdpeng/exdata/), chapter 4, "Exploratory Data Analysis Checklist."
+- Julia Silge and David Robinson, [*Text Mining with R*](https://www.tidytextmining.com/), chapter 3, "Analyzing word and document frequency: tf-idf," and chapter 6, "Topic Modeling."
 - Bettina Grün and Kurt Hornik, "topicmodels: An R Package for Fitting Topic Models," *Journal of Statistical Software* 40, no. 13 (2011).
 - Jan Wijffels, `nametagger` (R package), with the English CoNLL-2003 model.
 - Jesse Cambon et al., `tidygeocoder` (R package); OpenStreetMap contributors (Nominatim); U.S. Census Bureau Geocoder.

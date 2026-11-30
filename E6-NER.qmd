@@ -1,8 +1,8 @@
 ---
 title: "Exercise 6: Places in Text, Places on a Map"
 subtitle: "Named entity recognition and geocoding in R"
-author: ""
-date: ""
+author: "Makenzie Rojas"
+date: "11/27/2026"
 format:
   html:
     theme: cosmo
@@ -111,7 +111,13 @@ paragraphs %>%
 
 **Q1.** Find two place names in the paragraphs you read, and one place where the OCR split a name. Then explain in your own words why we kept the capital letters this time, when we removed them for topic modeling in Exercise 5.
 
-> 
+> Ann Arbor was one of the places, and Los Angeles. OCR did this VV to what I think is a place, it is definitely split up.
+>
+> ```         
+>  «nits ‘s_ sition
+> ```
+>
+> We kept the capital letters this time because it can help the NER find what are supposed to be names, or like proper nouns.
 
 ------------------------------------------------------------------------
 
@@ -166,7 +172,7 @@ Scroll through `tagged_example`. Notice that the model returns **one row per wor
 
 **Q2.** This model also uses the **B-/I-/O** code that we've seen in class on Monday (10/26). What do `B-LOC` and `I-LOC` mean? What is the `O` code used for?
 
-> 
+> B-Loc is the first word of a place name. I-Loc is second of that place name. O is anything else, not a location or place.
 
 One word per row isn't what we want because examples like "New" and "York" should be a single place. The function below walks down the rows and glues each `B-` word to the `I-` words that follow it:
 
@@ -211,6 +217,8 @@ entities
 
 How many names of each type?
 
+# ORG has 32,219, LOC has 22576, PER has 18032, MISC 4463
+
 ```{r}
 # Chunk 10
 entities %>%
@@ -230,7 +238,7 @@ loc_counts %>% slice_head(n = 30)
 
 **Q3.** Read the top 30 locations. Which are not cities at all (states, regions, countries)?
 
-> 
+> NYC, Ohio, PA, US, IL, Washington, America, MI, Ohio again, WI, NY again, Canada.
 
 The other types are worth a look too:
 
@@ -245,11 +253,11 @@ entities %>%
 
 **Q4-A.** Can you spot wrongly tagged entities above?
 
-> 
+> Mass is tagged wrong, is stands for MA, New York is tagged as an ORG, two standalone letter "f"'s have been tagged too, but they are misc I guess.
 
 **Q4-B.** Many MISC names are nationalities or adjectives ("American", "German"). My paper counted "Brazilian" as a mention of Brazil, because at the St. Louis world's fair every nationality represented a geographic place. Would that decision make sense for *The American City*? Give one example from your MISC list where lumping a nationality with a place would help, and one where it would mislead.
 
-> 
+> I think that decision makes sense for The American City, because it is a newspaper based in America, so it makes sense. So having a nationality with a plain "city" would help get with context, but it wouldn't make sense with something like "inc" or "co" cause it would simply be a business name, that doesn't necessarily coincide with its location.
 
 ------------------------------------------------------------------------
 
@@ -290,14 +298,14 @@ Pick one ambiguous name from this table (Springfield, Portland, Columbus...). Fi
 # Chunk 14-B
 #| eval: false
 paragraphs %>% 
-  filter(str_detect(text, "__________")) %>% 
+  filter(str_detect(text, "Springfield")) %>% 
   pull(text) %>%
   head(n = 15)
 ```
 
 **Q5.** Which city does the magazine mean, and how did you tell? Go back to our reading for Monday's class. How did Cameron Blevins decide which "Washington" or "Springfield" a Houston newspaper meant?
 
-> 
+> The city that the magazine meant is Springfield, Massachusetts, because the Springfield is followed by ", Mass".
 
 We need some rule for the ambiguous names. Here's a common and blunt one: pick the place with the largest population. This rule is a guess. It assumes the biggest city is the one people most likely meant. That’s often reasonable, but here it’s problematic for two reasons:
 
@@ -336,7 +344,7 @@ Using `us.cities`, we were only able to attach coordinates to around 33% of the 
 
 **Q6.** What kinds of places does a modern list of big cities miss in a 1915 magazine?
 
-> 
+> It misses all of the differing abbreviations that aren't still commen. And also punctuation differences.
 
 Now let's map it. Each point is a city, and its size shows how many times the magazine named it:
 
@@ -369,7 +377,7 @@ write_csv(places, "output/exercise6/amcity_places.csv")
 
 **Q7.** Describe the geography on your map. Where is it dense, where is it empty? *The American City* was published in New York for city officials across the country: how much of what you see is the magazine's readership, and how much is where it was made (the masthead, its advertisers' addresses)? Compare with Blevins's finding about Houston: does this look like a national geography or a regional one?
 
-> 
+> The map is most dense in the Northeast, and most empty in the West, but starts becoming more dense on the West coast. It seems to me like its mostly national geography in important commercial locations. However, with how packed it is on the East coast, it could also have some regional geography to.
 
 ------------------------------------------------------------------------
 
@@ -440,11 +448,11 @@ directory_names %>%
 
 **Q8-A.** Look at the `ORG` list above. Which employers did the model find, and what did it get wrong? Find at least three examples of mislabeled entities and three examples of correctly identified organizations.
 
-> 
+> Kilgore Av is a road, as are College Av and Centennial. Warner Gear Co, Muncie Gear Works, and Matic Oil Burners are all correct.
 
 **Q8-B.** Then think back to Exercise 1: for a city directory, would you rather use your own hand transcription (like you did in E1, Part 2), or this pre-trained NER model?
 
-> 
+> I think it really just depends on how much you have to transcribe. I personally would rather hand transcribe, but it does take a good amount of time to do.
 
 ------------------------------------------------------------------------
 
@@ -513,7 +521,10 @@ addresses %>% filter(is.na(street)) %>% select(entry, address)
 
 **Q9.** Look at the addresses Chunk 20-A dropped. Pick two or three of them and say what kind of place each one is (a hotel? another town? a garbled OCR line?). Do you think the people we lose at this step are a random sample of the directory, or are some kinds of people more likely to disappear? Explain in two or three sentences.
 
-> 
+> Dague Harold L. (M. L. D. & Sons), res. R. F. D. 6 DAGUE M. L. & SONS, (Michael L., Harold L. & Arthur G.), Coal and Builders' Sup­plies, 400 Kirby Av...\
+> Cunnington Samuel L. grocery, 429 E. 12th, res. R. F. D. 6 0 Cunnington Wm. J. cashier, Ame...
+>
+> #It seems like a lot of these adresses are rural. There was already two in the very first rows of the list.
 
 Now, let's pass the addresses we have to the U.S. Census geocoder. Chunk 21 sends all the distinct addresses to the Census Bureau in one batch and saves the answer with latitude and longitude values, so you only send them once.
 
@@ -573,7 +584,7 @@ geocoded %>%
 
 **Q10.** Muncie has renamed and renumbered streets since 1925, and some 1925 blocks no longer exist. How could you check whether "1300 Butler St" in 1925 is the same spot as 1300 Butler St today? (Name a source, not a method in R.)
 
-> 
+> You could use the DMR to find a map from around 1925 (or before) and then cross reference with a modern map.
 
 Last step: join the coordinates back to the **people**, map them, and save the addresses that failed for our GIS lab visit next week. Each point is one directory entry. Orange points are entries the publisher marked with an asterisk.
 
@@ -617,7 +628,7 @@ residents %>%
 
 **Q11.** The map has no streets, river, or rail lines. What would you need to add before it could say anything about 1925 Muncie? Then go back to your answer to the last question of Exercise 1. Now that you've actually mapped the asterisk, what should a responsible version of this map include or explain before anyone sees it?
 
-> 
+> I think a responsible version of the map would include the White River, and then the rail lines. I would definitley include the fact that some addresses are technivally the same as work addresses, and doesn't neccesarily mean that the people listed there are actually living in that area.
 
 ------------------------------------------------------------------------
 

@@ -438,11 +438,11 @@ Over the last five exercises you've seen five kinds of visualizations: charts fr
 
 1.  **Source and row.** What is your main source, and what will one row of your data be (a person, a document, a page, a place, an event)?
 
-> 
+> I am using Census records, one row of my data will be a person, their occupation and age
 
 2.  **Method.** Which method from E2–E7 fits your question best, and why? (If none fits, say what's missing.)
 
-> 
+> I think E7 will work best,
 
 3.  **The visualization.** Describe one chart or map you could make: what goes on the x and y axes (or where on the map), and what color, size, or panels show.
 
